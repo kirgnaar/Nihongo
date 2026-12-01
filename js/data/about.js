@@ -81,6 +81,6 @@ function aboutHTML() {
       h += '<p style="margin:.4rem 0">' + esc(p) + '</p>';
     });
   });
-  h += '<p class="muted small" style="margin-top:1.5rem">Licence : <a href="#" onclick="return showLicence()">afficher le texte int\u00e9gral de la licence</a> (il s\u2019ouvre dans un nouvel onglet).</p>';
+  h += '<p class="muted small" style="margin-top:1.5rem">Licence : <a href="#" onclick="return showLicence()">Nihongo D\u014dj\u014d - Copyright (c) 2026 Kirgnaar</a></p>';
   return h;
 }
