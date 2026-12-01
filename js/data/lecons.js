@@ -502,4 +502,581 @@ const LESSONS = [
       { q: "« Je sais nager » :", choices: ["泳ぐことができます", "泳ぎたいです", "泳ぎません", "泳ぎましょう"], a: 0, e: "Dictionnaire + ことができます." },
     ],
   },
+  {
+    n: 11,
+    title: "Météo et souvenirs",
+    goal: "Raconter au passé ce qu'on a vu et ressenti : la météo, la nourriture, un voyage.",
+    dialog: [
+      ["田中", "京都の旅行はどうでしたか。", "Comment s'est passé le voyage à Kyoto ?"],
+      ["リナ", "とても楽しかったです。お寺をたくさん見ました。", "C'était très amusant. J'ai vu beaucoup de temples."],
+      ["田中", "天気はどうでしたか。", "Et le temps, comment était-il ?"],
+      ["リナ", "一日目は雨でした。二日目は晴れでした。", "Le premier jour, il a plu. Le deuxième jour, il faisait beau."],
+      ["田中", "京都は寒かったですか。", "Faisait-il froid à Kyoto ?"],
+      ["リナ", "はい、少し寒かったです。ご飯はとてもおいしかったです。", "Oui, il faisait un peu froid. Le repas était très bon."]
+    ],
+    vocab: [
+      ["天気", "てんき", "le temps (météo)"],
+      ["雨", "あめ", "la pluie"],
+      ["晴れ", "はれ", "le beau temps"],
+      ["暑い", "あつい", "chaud (climat)"],
+      ["寒い", "さむい", "froid (climat)"],
+      ["おいしい", "おいしい", "bon (goût)"],
+      ["楽しい", "たのしい", "amusant, agréable"],
+      ["旅行", "りょこう", "le voyage"],
+      ["写真", "しゃしん", "la photo"],
+      ["とても", "とても", "très"],
+      ["あまり", "あまり", "pas très (avec un négatif)"],
+      ["どう", "どう", "comment"]
+    ],
+    grammar: [
+      {
+        t: "Adjectifs い au passé : 〜かったです — « était… »",
+        d: "On enlève い et on ajoute かったです : 暑い → 暑かったです. Au négatif, 〜くなかったです : 暑くなかったです (il ne faisait pas chaud).",
+        ex: [
+          ["昨日は暑かったです。", "Hier, il faisait chaud."],
+          ["旅行は楽しかったです。", "Le voyage était agréable."]
+        ]
+      },
+      {
+        t: "Adjectifs な et noms au passé : 〜でした",
+        d: "L'adjectif な ne change pas, c'est です qui passe au passé : 静かでした. Négatif : 〜ではありませんでした. Avec un nom, même logique : 雨でした.",
+        ex: [
+          ["図書館は静かでした。", "La bibliothèque était calme."],
+          ["一日目は雨でした。", "Le premier jour, c'était la pluie."]
+        ]
+      },
+      {
+        t: "いい → よかったです ; あまり + négatif",
+        d: "いい est irrégulier : よかったです (c'était bien), négatif よくなかったです. あまり + phrase négative = « pas très ».",
+        ex: [
+          ["映画はよかったです。", "Le film était bien."],
+          ["ご飯はあまりおいしくなかったです。", "Le repas n'était pas très bon."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "「昨日は暑かったです」 signifie :", choices: ["Hier, il faisait chaud.", "Aujourd'hui, il fait chaud.", "Hier, il ne faisait pas chaud.", "Demain, il fera chaud."], a: 0, e: "暑い → 暑かったです : passé de l'adjectif en い." },
+      { q: "Comment met-on « 大きい » au passé ?", choices: ["大きいでした", "大きかったです", "大きくでした", "大きいかったです"], a: 1, e: "大きい → 大きかったです : い devient かったです." },
+      { q: "「あまり寒くなかったです」 signifie :", choices: ["Il ne faisait pas très froid.", "Il faisait très froid.", "Il ne fait pas très froid.", "Il faisait un peu froid."], a: 2, e: "あまり + négatif = « pas très ». 寒くなかったです : passé négatif." }
+    ],
+  },
+  {
+    n: 12,
+    title: "Les règles et la forme ない",
+    goal: "Former le négatif neutre d'un verbe et demander poliment de ne pas faire quelque chose.",
+    dialog: [
+      ["田中", "リナさん、図書館では走らないでください。", "Lina, ne courez pas dans la bibliothèque, s'il vous plaît."],
+      ["リナ", "はい、わかりました。", "D'accord, compris."],
+      ["田中", "この古い本に触らないでください。手を洗ってから、読んでください。", "Ne touchez pas ce vieux livre, s'il vous plaît. Lisez-le après vous être lavé les mains."],
+      ["リナ", "ここで写真を撮ってもいいですか。", "Puis-je prendre des photos ici ?"],
+      ["田中", "いいえ、ここでは撮らないでください。静かに歩いてくださいね。", "Non, n'en prenez pas ici, s'il vous plaît. Marchez tranquillement."],
+      ["リナ", "はい、すみません。", "D'accord, excusez-moi."]
+    ],
+    vocab: [
+      ["危ない", "あぶない", "dangereux"],
+      ["触ります", "さわります", "toucher"],
+      ["走ります", "はしります", "courir"],
+      ["使います", "つかいます", "utiliser"],
+      ["入ります", "はいります", "entrer"],
+      ["出ます", "でます", "sortir"],
+      ["消します", "けします", "éteindre"],
+      ["撮ります", "とります", "prendre (une photo)"],
+      ["場所", "ばしょ", "le lieu, l'endroit"],
+      ["電気", "でんき", "la lumière, l'électricité"],
+      ["歩きます", "あるきます", "marcher"],
+      ["〜ないでください", "〜ないでください", "ne… pas, s'il vous plaît"]
+    ],
+    grammar: [
+      {
+        t: "La forme ない : formation",
+        d: "Groupe 1 : la syllabe en う passe à la colonne あ + ない (書く→書かない, 話す→話さない, 待つ→待たない, 読む→読まない, 買う→買わない). Groupe 2 : on enlève る + ない (食べる→食べない). Irréguliers : 来る→来ない, する→しない.",
+        ex: [
+          ["明日、図書館へ行かない。", "Demain, je ne vais pas à la bibliothèque."],
+          ["今日は勉強しない。", "Aujourd'hui, je n'étudie pas."]
+        ]
+      },
+      {
+        t: "〜ないでください : ne… pas, s'il vous plaît",
+        d: "Forme ない + でください : demande polie de ne pas faire. C'est le négatif de 〜てください (leçon 6).",
+        ex: [
+          ["ここで写真を撮らないでください。", "Ne prenez pas de photos ici, s'il vous plaît."],
+          ["この本に触らないでください。", "Ne touchez pas ce livre, s'il vous plaît."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "« 書く » (écrire) à la forme ない :", choices: ["書きない", "書かない", "書くない", "書ってない"], a: 1, e: "Groupe 1 : く → か + ない, donc 書かない." },
+      { q: "« 食べる » (manger) à la forme ない :", choices: ["食べない", "食べらない", "食べんない", "食べました"], a: 0, e: "Groupe 2 : る → ない : 食べない." },
+      { q: "「ここで走らないでください」 signifie :", choices: ["Courez ici, s'il vous plaît.", "Vous pouvez courir ici.", "Ne marchez pas ici, s'il vous plaît.", "Ne courez pas ici, s'il vous plaît."], a: 3, e: "走らない + でください : demande de ne pas courir." }
+    ],
+  },
+  {
+    n: 13,
+    title: "Permission et obligation",
+    goal: "Demander la permission, exprimer l'interdit, le devoir et l'absence de besoin.",
+    dialog: [
+      ["田中", "リナさん、元気ではありませんね。", "Lina, vous n'avez pas l'air en forme."],
+      ["リナ", "はい、少し熱があります。", "Oui, j'ai un peu de fièvre."],
+      ["田中", "病院へ行かなければなりませんよ。", "Il faut aller à l'hôpital."],
+      ["リナ", "はい。薬も飲まなければなりません。", "Oui. Je dois aussi prendre un médicament."],
+      ["田中", "今日は授業はありません。家に帰って、ゆっくり休んでください。", "Aujourd'hui, pas de cours. Rentrez chez vous et reposez-vous bien."],
+      ["リナ", "はい、ありがとうございます。", "D'accord, merci beaucoup."]
+    ],
+    vocab: [
+      ["薬", "くすり", "le médicament"],
+      ["病院", "びょういん", "l'hôpital"],
+      ["熱", "ねつ", "la fièvre"],
+      ["元気", "げんき", "en forme (adjectif な)"],
+      ["仕事", "しごと", "le travail"],
+      ["忙しい", "いそがしい", "occupé"],
+      ["休みます", "やすみます", "se reposer"],
+      ["部屋", "へや", "la chambre"],
+      ["帰ります", "かえります", "rentrer"],
+      ["昼ご飯", "ひるごはん", "le déjeuner"],
+      ["〜なければなりません", "〜なければなりません", "il faut, on doit"],
+      ["〜なくてもいいです", "〜なくてもいいです", "pas besoin de"]
+    ],
+    grammar: [
+      {
+        t: "〜てもいいです / 〜てはいけません : permis et interdit",
+        d: "〜てもいいです = c'est permis (leçon 6 : 〜てもいいですか pour demander). L'interdit formel est 〜てはいけません : c'est défendu.",
+        ex: [
+          ["ここで昼ご飯を食べてもいいです。", "On peut déjeuner ici."],
+          ["図書館で走ってはいけません。", "Il est interdit de courir dans la bibliothèque."]
+        ]
+      },
+      {
+        t: "〜なければなりません : devoir",
+        d: "Forme ない sans い + ければなりません : 食べない → 食べなければなりません. Sens : il faut, on doit.",
+        ex: [
+          ["薬を飲まなければなりません。", "Je dois prendre mon médicament."],
+          ["明日、6時に起きなければなりません。", "Demain, je dois me lever à 6 h."]
+        ]
+      },
+      {
+        t: "〜なくてもいいです : pas besoin",
+        d: "Même formation avec なくてもいいです : ce n'est pas nécessaire.",
+        ex: [
+          ["明日は学校へ行かなくてもいいです。", "Demain, pas besoin d'aller à l'école."],
+          ["日曜日は働かなくてもいいです。", "Dimanche, pas besoin de travailler."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "「〜なければなりません» exprime :", choices: ["une permission", "une interdiction", "une obligation", "un souhait"], a: 2, e: "なければなりません = il faut, on doit." },
+      { q: "« 買う » (acheter) : la forme correcte est :", choices: ["買うなければなりません", "買わなければなりません", "買たなければなりません", "買ってならなりません"], a: 1, e: "買う → 買わない → 買わなければなりません." },
+      { q: "「今日は働かなくてもいいです」 signifie :", choices: ["Aujourd'hui, je dois travailler.", "Aujourd'hui, il est interdit de travailler.", "Aujourd'hui, je peux travailler.", "Aujourd'hui, pas besoin de travailler."], a: 3, e: "〜なくてもいいです = ce n'est pas nécessaire." }
+    ],
+  },
+  {
+    n: 14,
+    title: "Parler de ses expériences",
+    goal: "Former le passé neutre des verbes et raconter ses expériences : ce qu'on a déjà fait, pas encore fait.",
+    dialog: [
+      ["田中", "リナさんは温泉に入ったことがありますか。", "Lina, êtes-vous déjà allée dans un onsen ?"],
+      ["リナ", "いいえ、一度も入ったことがありません。", "Non, je n'y suis jamais allée."],
+      ["田中", "新幹線には乗ったことがありますか。", "Avez-vous déjà pris le Shinkansen ?"],
+      ["リナ", "はい、一度だけ乗ったことがあります。とても速かったです。", "Oui, je l'ai pris une seule fois. C'était très rapide."],
+      ["田中", "着物は着たことがありますか。", "Avez-vous déjà porté un kimono ?"],
+      ["リナ", "いいえ、まだ一度もありません。着たいです。", "Non, pas encore une seule fois. J'ai envie d'en porter un."]
+    ],
+    vocab: [
+      ["乗ります", "のります", "monter (dans un véhicule)"],
+      ["着ます", "きます", "porter (vêtement)"],
+      ["着物", "きもの", "le kimono"],
+      ["温泉", "おんせん", "la source chaude (onsen)"],
+      ["富士山", "ふじさん", "le mont Fuji"],
+      ["新幹線", "しんかんせん", "le Shinkansen"],
+      ["一度", "いちど", "une fois"],
+      ["初めて", "はじめて", "pour la première fois"],
+      ["実は", "じつは", "en fait"],
+      ["洋服", "ようふく", "les vêtements"],
+      ["〜たことがあります", "〜たことがあります", "avoir déjà fait (expérience)"],
+      ["まだ〜ていません", "まだ〜ていません", "pas encore (fait)"]
+    ],
+    grammar: [
+      {
+        t: "La forme た : passé neutre",
+        d: "Comme la forme て (leçon 6), mais en た ou だ : 書く→書いた, 待つ→待った, 読む→読んだ, 買う→買った, 食べる→食べた, 来る→来た, する→した. C'est le passé du dictionnaire ; à la forme polie, on utilise ました.",
+        ex: [
+          ["昨日、映画を見た。", "Hier, j'ai vu un film."],
+          ["京都で写真を撮った。", "J'ai pris des photos à Kyoto."]
+        ]
+      },
+      {
+        t: "〜たことがあります : avoir déjà fait",
+        d: "Forme た + ことがあります = c'est déjà arrivé : une expérience. Négatif : 〜たことがありません (jamais).",
+        ex: [
+          ["温泉に入ったことがあります。", "Je suis déjà allé(e) dans un onsen."],
+          ["新幹線に乗ったことがありません。", "Je n'ai jamais pris le Shinkansen."]
+        ]
+      },
+      {
+        t: "まだ〜ていません / もう〜ました",
+        d: "En cours : まだ + forme て + いません = pas encore. Terminé : もう + ました = déjà.",
+        ex: [
+          ["まだ昼ご飯を食べていません。", "Je n'ai pas encore déjeuné."],
+          ["もう映画を見ました。", "J'ai déjà vu le film."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "« 待つ » (attendre) à la forme た :", choices: ["待って", "待った", "待た", "待んだ"], a: 1, e: "待つ → 待った, comme la forme て 待って." },
+      { q: "「温泉に入ったことがありますか» signifie :", choices: ["Êtes-vous déjà allé(e) dans un onsen ?", "Allez-vous entrer dans un onsen ?", "N'êtes-vous jamais allé(e) dans un onsen ?", "Avez-vous vu un onsen ?"], a: 0, e: "〜たことがありますか = avez-vous déjà… ? C'est une expérience passée." },
+      { q: "「まだ食べていません» signifie :", choices: ["Je ne mangerai pas.", "Je n'aime pas manger.", "Je mange maintenant.", "Je n'ai pas encore mangé."], a: 3, e: "まだ + 〜ていません = pas encore." }
+    ],
+  },
+  {
+    n: 15,
+    title: "Donner et recevoir",
+    goal: "Donner, recevoir, prêter : maîtriser la direction de l'échange.",
+    dialog: [
+      ["田中", "リナさん、誕生日はいつですか。", "Lina, quand est ton anniversaire ?"],
+      ["リナ", "4月10日です。", "Le 10 avril."],
+      ["田中", "お母さんは何をくれますか。", "Que te donne ta mère ?"],
+      ["リナ", "母は手紙をくれます。友達は花をくれます。", "Ma mère m'écrit une lettre. Mon amie me donne des fleurs."],
+      ["田中", "リナさんは何をあげますか。", "Et toi, que donnes-tu ?"],
+      ["リナ", "今年は母にプレゼントをあげます。去年は花をあげました。", "Cette année, je donne un cadeau à ma mère. L'an dernier, je lui ai offert des fleurs."],
+      ["田中", "私は去年、学生に手紙をもらいました。", "Moi, l'an dernier, j'ai reçu une lettre d'un étudiant."]
+    ],
+    vocab: [
+      ["プレゼント", "プレゼント", "le cadeau"],
+      ["花", "はな", "les fleurs"],
+      ["手紙", "てがみ", "la lettre"],
+      ["誕生日", "たんじょうび", "l'anniversaire"],
+      ["母", "はは", "ma mère"],
+      ["貸します", "かします", "prêter"],
+      ["借ります", "かります", "emprunter"],
+      ["送ります", "おくります", "envoyer"],
+      ["あげます", "あげます", "donner (vers quelqu'un d'autre)"],
+      ["くれます", "くれます", "donner (vers moi)"],
+      ["もらいます", "もらいます", "recevoir (de quelqu'un)"],
+      ["住所", "じゅうしょ", "l'adresse"]
+    ],
+    grammar: [
+      {
+        t: "あげます : donner",
+        d: "Le sujet donne à quelqu'un d'autre : 私は母に花をあげます. Le don sort de mon camp.",
+        ex: [
+          ["私は友達にプレゼントをあげます。", "Je donne un cadeau à mon ami."],
+          ["田中さんは学生に本をあげました。", "M. Tanaka a donné un livre à l'étudiant."]
+        ]
+      },
+      {
+        t: "くれます : on me le donne",
+        d: "La direction est inversée : c'est moi (ou mon camp) qui reçoit l'action de donner. Le destinataire 私に est souvent omis.",
+        ex: [
+          ["母は手紙をくれます。", "Ma mère m'écrit une lettre."],
+          ["友達は花をくれました。", "Mon amie m'a donné des fleurs."]
+        ]
+      },
+      {
+        t: "もらいます : recevoir de",
+        d: "Le sujet reçoit de quelqu'un, marqué par に : 友達にプレゼントをもらいました. Même scène que くれます, vue du receveur.",
+        ex: [
+          ["私は田中さんに本をもらいました。", "J'ai reçu un livre de M. Tanaka."],
+          ["誕生日に手紙をもらいました。", "J'ai reçu une lettre pour mon anniversaire."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "「友達は私に花をくれました» signifie :", choices: ["J'ai donné des fleurs à mon amie.", "Mon amie a reçu des fleurs de moi.", "Mon amie m'a donné des fleurs.", "J'ai acheté des fleurs."], a: 2, e: "くれます : la direction va vers moi. 私に = à moi." },
+      { q: "Qui est le sujet de あげます ?", choices: ["Celui qui reçoit.", "Celui qui regarde.", "Personne, c'est un verbe sans sujet.", "Celui qui donne, vers quelqu'un d'autre."], a: 3, e: "あげます : je donne, le don sort de mon camp." },
+      { q: "「田中さんに本をもらいました» signifie :", choices: ["J'ai donné un livre à M. Tanaka.", "J'ai reçu un livre de M. Tanaka.", "M. Tanaka m'a prêté un livre.", "J'ai acheté un livre à M. Tanaka."], a: 1, e: "もらいます = recevoir (de quelqu'un, marqué par に)." }
+    ],
+  },
+  {
+    n: 16,
+    title: "Lister et limiter",
+    goal: "Faire des listes incomplètes, dire « seulement », « ne… que ».",
+    dialog: [
+      ["田中", "リナさん、今から何を買いますか。", "Lina, qu'achetez-vous maintenant ?"],
+      ["リナ", "野菜や果物を買います。牛乳も卵も買います。", "J'achète des légumes, des fruits (entre autres). Du lait aussi, des œufs aussi."],
+      ["田中", "魚は買いませんか。", "Vous n'achetez pas de poisson ?"],
+      ["リナ", "今日は買いません。五百円しかありません。", "Pas aujourd'hui. Je n'ai que 500 yens."],
+      ["田中", "肉も高いですね。", "La viande aussi, c'est cher."],
+      ["リナ", "はい。今日は食べ物を買いません。水だけ買います。", "Oui. Aujourd'hui je n'achète pas de nourriture. Seulement de l'eau."]
+    ],
+    vocab: [
+      ["野菜", "やさい", "les légumes"],
+      ["果物", "くだもの", "les fruits"],
+      ["肉", "にく", "la viande"],
+      ["魚", "さかな", "le poisson"],
+      ["牛乳", "ぎゅうにゅう", "le lait"],
+      ["卵", "たまご", "l'œuf"],
+      ["水", "みず", "l'eau"],
+      ["食べ物", "たべもの", "la nourriture"],
+      ["紅茶", "こうちゃ", "le thé noir"],
+      ["〜や〜など", "〜や〜など", "…, … (entre autres), etc."],
+      ["〜だけ", "〜だけ", "seulement"],
+      ["〜しか〜", "〜しか〜", "ne… que (avec un négatif)"]
+    ],
+    grammar: [
+      {
+        t: "〜や〜など : lister sans tout dire",
+        d: "〜や relie deux noms comme と, mais la liste n'est pas exhaustive ; など = « etc. ».",
+        ex: [
+          ["かばんの中に、本やノートがあります。", "Dans mon sac, il y a des livres, des cahiers (entre autres)."],
+          ["野菜や果物を買いました。", "J'ai acheté des légumes, des fruits (entre autres)."]
+        ]
+      },
+      {
+        t: "〜だけ : seulement",
+        d: "〜だけ suit le nom : 水だけ = seulement de l'eau. Neutre, sans nuance particulière.",
+        ex: [
+          ["今日は果物だけ買います。", "Aujourd'hui, je n'achète que des fruits."],
+          ["日本語だけ話します。", "Je ne parle que japonais."]
+        ]
+      },
+      {
+        t: "〜しか + négation : ne… que",
+        d: "〜しか s'emploie avec une phrase négative, mais le sens est positif : 五百円しかありません = je n'ai que 500 yens (nuance de regret).",
+        ex: [
+          ["今日は五百円しかありません。", "Je n'ai que 500 yens aujourd'hui."],
+          ["水しか飲みません。", "Je ne bois que de l'eau."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "「〜や〜など» sert à :", choices: ["faire une liste incomplète (et cetera)", "faire une liste complète", "comparer deux choses", "donner une raison"], a: 0, e: "や relie des exemples, など = etc." },
+      { q: "「三百円しかありません» signifie :", choices: ["Il y a exactement 300 yens.", "Il n'y a pas 300 yens.", "Il y a plus de 300 yens.", "Il n'y a que 300 yens."], a: 3, e: "しか + ありません : ne… que (nuance de regret)." },
+      { q: "「水だけ飲みます» signifie :", choices: ["Je ne bois pas d'eau.", "Je bois aussi autre chose.", "Je ne bois que de l'eau.", "Je bois tout sauf de l'eau."], a: 2, e: "〜だけ = seulement, sans nuance de regret." }
+    ],
+  },
+  {
+    n: 17,
+    title: "Exprimer une condition",
+    goal: "Poser une condition : si le temps le permet, si c'est le cas.",
+    dialog: [
+      ["田中", "明日、一緒に出かけませんか。", "Demain, on sort ensemble ?"],
+      ["リナ", "いいですね。明日の天気はどうですか。", "Bonne idée. Il fera quel temps demain ?"],
+      ["田中", "天気予報は雨です。", "Les prévisions annoncent de la pluie."],
+      ["リナ", "雨が降ったら、出かけません。図書館で勉強します。", "S'il pleut, je ne sors pas. J'étudie à la bibliothèque."],
+      ["田中", "もし晴れたら、京都へ行きましょう。", "S'il fait beau, allons à Kyoto."],
+      ["リナ", "はい。電車の切符を二枚買いました。", "D'accord. J'ai acheté deux billets de train."]
+    ],
+    vocab: [
+      ["傘", "かさ", "le parapluie"],
+      ["降ります", "ふります", "tomber (pluie)"],
+      ["晴れます", "はれます", "s'éclaircir"],
+      ["もし", "もし", "si (renforce たら, なら)"],
+      ["出かけます", "でかけます", "sortir (se rendre quelque part)"],
+      ["予定", "よてい", "le programme, l'emploi du temps"],
+      ["天気予報", "てんきよほう", "les prévisions météo"],
+      ["切符", "きっぷ", "le billet"],
+      ["〜たら", "〜たら", "si / quand (condition)"],
+      ["〜なら", "〜なら", "si c'est le cas (pour un nom)"],
+      ["雲", "くも", "le nuage"],
+      ["荷物", "にもつ", "les bagages"]
+    ],
+    grammar: [
+      {
+        t: "〜たら : si / quand",
+        d: "On part de la forme た et on change た en ら : 雨が降ったら, 安かったら, 晴れたら. Sens : si (ou quand) cela arrive, alors…",
+        ex: [
+          ["明日、晴れたら、出かけます。", "Demain, s'il fait beau, je sortirai."],
+          ["安かったら、買います。", "Si c'est pas cher, j'achète."]
+        ]
+      },
+      {
+        t: "〜なら : si c'est le cas",
+        d: "なら suit un nom ou un adjectif, et reprend un élément déjà mentionné : 雨なら = « s'il pleut (dans ce cas) ».",
+        ex: [
+          ["雨なら、家にいます。", "S'il pleut, je reste à la maison."],
+          ["忙しいなら、来なくてもいいですよ。", "Si tu es occupé(e), pas besoin de venir."]
+        ]
+      },
+      {
+        t: "もし : si (renfort)",
+        d: "もし renforce 〜たら ou 〜なら dans une hypothèse : もし雨が降ったら.",
+        ex: [
+          ["もし雨が降ったら、傘を使ってください。", "S'il pleut, utilisez le parapluie."],
+          ["もし晴れたら、京都へ行きましょう。", "S'il fait beau, allons à Kyoto."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "「安かったら買います» signifie :", choices: ["C'était pas cher, j'ai acheté.", "Si c'est pas cher, j'achète.", "Je veux acheter quelque chose de pas cher.", "C'est trop cher, je n'achète pas."], a: 1, e: "〜たら = si. 安い → 安かったら." },
+      { q: "〜なら s'emploie pour :", choices: ["marquer le passé", "exprimer une obligation", "reprendre un cas déjà mentionné (« si c'est le cas »)", "remercier"], a: 2, e: "雨なら = s'il pleut (dans ce cas précis)." },
+      { q: "「もし» sert à :", choices: ["renforcer une condition (si)", "exprimer une raison", "comparer", "citer quelqu'un"], a: 0, e: "もし + 〜たら = si jamais…." }
+    ],
+  },
+  {
+    n: 18,
+    title: "Pensées et paroles",
+    goal: "Dire ce qu'on pense et rapporter les paroles des autres.",
+    dialog: [
+      ["田中", "昨日の映画はどうでしたか。", "Comment était le film d'hier ?"],
+      ["リナ", "面白かったです。歌もよかったです。", "Intéressant. Les chansons étaient bien aussi."],
+      ["田中", "私は少し長いと思いました。", "Je l'ai trouvé un peu long."],
+      ["リナ", "そうですか。私は長くないと思います。", "Ah. Je ne le trouve pas long."],
+      ["田中", "友達も映画を見ましたか。", "Ton amie a aussi vu le film ?"],
+      ["リナ", "友達は「見たい」と言いました。", "Mon amie a dit qu'elle voulait le voir."]
+    ],
+    vocab: [
+      ["思います", "おもいます", "penser"],
+      ["言います", "いいます", "dire"],
+      ["〜と思います", "〜とおもいます", "je pense que…"],
+      ["〜と言いました", "〜といいました", "a dit : … (citation)"],
+      ["質問", "しつもん", "la question"],
+      ["答えます", "こたえます", "répondre"],
+      ["面白い", "おもしろい", "intéressant, amusant"],
+      ["意味", "いみ", "le sens"],
+      ["絵", "え", "le tableau, le dessin"],
+      ["歌", "うた", "la chanson"],
+      ["本当", "ほんとう", "la vérité, vraiment"],
+      ["大丈夫", "だいじょうぶ", "ça va, pas de problème"]
+    ],
+    grammar: [
+      {
+        t: "〜と思います : je pense que…",
+        d: "Phrase + と思います exprime une opinion. Devant と, on utilise la forme neutre : 面白いと思います, 寒くないと思います.",
+        ex: [
+          ["この映画は面白いと思います。", "Je trouve ce film intéressant."],
+          ["明日は寒くないと思います。", "Je pense qu'il ne fera pas froid demain."]
+        ]
+      },
+      {
+        t: "〜と思いますか : quel est votre avis ?",
+        d: "La question en か porte sur l'opinion de l'interlocuteur.",
+        ex: [
+          ["日本語は難しいと思いますか。", "Trouvez-vous le japonais difficile ?"],
+          ["この歌はいいと思いますか。", "Que pensez-vous de cette chanson ?"]
+        ]
+      },
+      {
+        t: "〜と言いました : rapporter des paroles",
+        d: "On cite les mots entre 「」, suivis de と言いました.",
+        ex: [
+          ["リナさんは「見たい」と言いました。", "Lina a dit qu'elle voulait le voir."],
+          ["田中さんは「大丈夫です」と言いました。", "M. Tanaka a dit : « Tout va bien »."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "「日本語は面白いと思います» signifie :", choices: ["Je pense que le japonais est intéressant.", "Le japonais est difficile, je pense.", "Je veux étudier le japonais.", "M. Tanaka trouve le japonais intéressant."], a: 0, e: "Phrase + と思います = je pense que…." },
+      { q: "«〜と言いました» permet de :", choices: ["demander la permission", "exprimer une condition", "remercier", "rapporter les paroles de quelqu'un"], a: 3, e: "「…」と言いました = il / elle a dit : …." },
+      { q: "「明日は雨が降ると思います» signifie :", choices: ["Je pense qu'il va pleuvoir demain.", "Il va pleuvoir demain, c'est sûr.", "Il a plu aujourd'hui.", "S'il pleut demain, je resterai."], a: 0, e: "と思います = à mon avis." }
+    ],
+  },
+  {
+    n: 19,
+    title: "Projets et séquences",
+    goal: "Parler de ses intentions et ordonner ses actions : avant de, après avoir.",
+    dialog: [
+      ["田中", "来週の予定は何ですか。", "Quel est ton programme la semaine prochaine ?"],
+      ["リナ", "友達がフランスから来ます。", "Une amie vient de France."],
+      ["田中", "そうですか。空港へ行きますか。", "Ah bon. Tu vas à l'aéroport ?"],
+      ["リナ", "はい。水曜日の朝、空港へ行くつもりです。", "Oui. Mercredi matin, je compte y aller."],
+      ["田中", "友達は飛行機で来ますか。", "Ton amie vient en avion ?"],
+      ["リナ", "はい、10時に着きます。", "Oui, elle arrive à 10 h."],
+      ["田中", "お土産の準備もしましたか。", "Tu as aussi préparé les cadeaux ?"],
+      ["リナ", "はい。友達が来る前に、部屋を掃除しました。洗濯もしました。", "Oui. Avant son arrivée, j'ai nettoyé ma chambre. J'ai aussi fait la lessive."]
+    ],
+    vocab: [
+      ["〜つもりです", "〜つもりです", "avoir l'intention de"],
+      ["〜前に", "〜まえに", "avant de"],
+      ["〜後で", "〜あとで", "après avoir"],
+      ["辞書", "じしょ", "le dictionnaire"],
+      ["掃除", "そうじ", "le nettoyage"],
+      ["洗濯", "せんたく", "la lessive"],
+      ["予約", "よやく", "la réservation"],
+      ["空港", "くうこう", "l'aéroport"],
+      ["準備", "じゅんび", "la préparation"],
+      ["飛行機", "ひこうき", "l'avion"],
+      ["着きます", "つきます", "arriver"],
+      ["お土産", "おみやげ", "le souvenir (cadeau)"]
+    ],
+    grammar: [
+      {
+        t: "〜つもりです : avoir l'intention de",
+        d: "Forme du dictionnaire + つもりです : un projet déjà décidé. 行くつもりです = j'ai l'intention d'y aller.",
+        ex: [
+          ["明日、図書館で勉強するつもりです。", "Demain, je compte étudier à la bibliothèque."],
+          ["来年、日本へ行くつもりです。", "L'année prochaine, je compte aller au Japon."]
+        ]
+      },
+      {
+        t: "〜前に : avant de",
+        d: "Verbe à la forme du dictionnaire + 前に : 食べる前に = avant de manger.",
+        ex: [
+          ["食べる前に、手を洗います。", "Avant de manger, je me lave les mains."],
+          ["寝る前に、日本語を読みます。", "Avant de dormir, je lis du japonais."]
+        ]
+      },
+      {
+        t: "〜後で : après avoir",
+        d: "Forme た + 後で : 映画を見た後で = après avoir vu le film. Avec un nom : 授業の後で.",
+        ex: [
+          ["授業の後で、カフェへ行きます。", "Après le cours, je vais au café."],
+          ["映画を見た後で、ご飯を食べましょう。", "Après le film, allons manger."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "「〜つもりです» exprime :", choices: ["un souhait", "une possibilité", "une intention, un projet décidé", "une interdiction"], a: 2, e: "つもりです = avoir l'intention de." },
+      { q: "「食べる前に、手を洗います» signifie :", choices: ["Je me lave les mains avant de manger.", "Je mange avant de me laver les mains.", "Je me lave les mains après manger.", "Je ne mange pas."], a: 0, e: "Forme du dictionnaire + 前に = avant de." },
+      { q: "〜後で se forme avec :", choices: ["la forme て", "la forme ない", "la forme ます", "la forme た"], a: 3, e: "Forme た + 後で : 見た後で." }
+    ],
+  },
+  {
+    n: 20,
+    title: "Relier ses idées",
+    goal: "Relier ses phrases : donner une raison (から, ので), nuancer (が), et consolider les vingt leçons.",
+    dialog: [
+      ["田中", "京都の旅行はどうでしたか。", "Comment s'est passé le voyage à Kyoto ?"],
+      ["リナ", "少し疲れましたが、とても楽しかったです。", "Je suis un peu fatiguée, mais c'était très agréable."],
+      ["田中", "新幹線はどうでしたか。", "Et le Shinkansen ?"],
+      ["リナ", "とても速かったです。電車より速いですから、便利でした。", "Très rapide. Plus rapide que le train, donc pratique."],
+      ["田中", "京都は遠いですから、新幹線がいいですね。", "Kyoto est loin, alors le Shinkansen, c'est bien."],
+      ["リナ", "はい。お土産もたくさん買いました。友達にあげます。", "Oui. J'ai aussi acheté beaucoup de souvenirs. Je vais en offrir à mes amis."],
+      ["田中", "来年も日本語を勉強しますか。", "Tu étudieras aussi le japonais l'année prochaine ?"],
+      ["リナ", "はい、勉強するつもりです。新しい言葉も覚えたいです。", "Oui, je compte continuer. Je veux aussi apprendre de nouveaux mots."]
+    ],
+    vocab: [
+      ["〜から", "〜から", "parce que (raison)"],
+      ["〜ので", "〜ので", "parce que (plus doux)"],
+      ["〜が", "〜が", "mais (entre deux phrases)"],
+      ["遠い", "とおい", "loin"],
+      ["近い", "ちかい", "proche"],
+      ["速い", "はやい", "rapide"],
+      ["遅い", "おそい", "lent, tard"],
+      ["疲れます", "つかれます", "être fatigué"],
+      ["終わります", "おわります", "finir, se terminer"],
+      ["覚えます", "おぼえます", "mémoriser, apprendre"],
+      ["お正月", "おしょうがつ", "le Nouvel An"],
+      ["言葉", "ことば", "le mot, la langue"]
+    ],
+    grammar: [
+      {
+        t: "〜から : parce que",
+        d: "Phrase + から = la raison. Après un adjectif, on garde です : 忙しいですから, ou la forme neutre : 忙しいから.",
+        ex: [
+          ["忙しいですから、今日は行きません。", "Je suis occupé(e), donc je n'irai pas aujourd'hui."],
+          ["安いから、買いました。", "C'était pas cher, alors j'ai acheté."]
+        ]
+      },
+      {
+        t: "〜ので : parce que (plus doux)",
+        d: "ので s'emploie comme から, mais le ton est plus doux, plus poli. Adjectif い + ので : 遅いので.",
+        ex: [
+          ["遅いので、タクシーで行きます。", "C'est tard, alors je prends un taxi."],
+          ["熱がありますので、今日は休みます。", "J'ai de la fièvre, donc je me repose aujourd'hui."]
+        ]
+      },
+      {
+        t: "〜が : mais",
+        d: "Entre deux phrases, が = mais : 疲れましたが、楽しかったです. La deuxième phrase nuance la première.",
+        ex: [
+          ["高いですが、おいしいです。", "C'est cher, mais c'est bon."],
+          ["少し疲れましたが、とても楽しかったです。", "Je suis un peu fatigué(e), mais c'était très agréable."]
+        ]
+      }
+    ],
+    quiz: [
+      { q: "「忙しいですから、行きません» signifie :", choices: ["Je suis occupé, mais je n'irai pas.", "Je suis occupé, donc je n'irai pas.", "Je ne suis pas occupé, donc j'irai.", "Je suis occupé, alors j'irai."], a: 1, e: "から = parce que, donc (la raison vient d'abord)." },
+      { q: "〜が entre deux phrases signifie :", choices: ["et", "parce que", "ou", "mais"], a: 3, e: "〜が = mais : 疲れましたが、楽しかったです." },
+      { q: "「熱がありますので、休みます» signifie :", choices: ["J'ai de la fièvre, mais je travaille.", "Je me repose, puis j'ai de la fièvre.", "J'ai de la fièvre, donc je me repose.", "Si j'ai de la fièvre, je me repose."], a: 2, e: "ので = parce que, plus doux que から." }
+    ],
+  },
 ];
