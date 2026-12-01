@@ -59,7 +59,7 @@ function showLicence() {
   d.open();
   d.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Licence \u2014 Nihongo D\u014d\u014d</title>');
   d.write('<style>body{font-family:Georgia,\'Times New Roman\',serif;max-width:52rem;margin:1.5rem auto;padding:0 1rem;color:#1c1917;line-height:1.5;background:#faf9f7}h1{font-size:1.25rem;margin-bottom:.5rem}p{font-size:.85rem;color:#78716c;margin:.25rem 0 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.75rem;line-height:1.4;background:#fff;border:1px solid #d6d3d1;border-radius:.5rem;padding:1rem}</style></head><body>');
-  d.write('<h1>Licence du site Nihongo D\u014d\u014d</h1>');
+  d.write('<h1>Licence du site Nihongo D\u014dj\u014d</h1>');
   d.write('<p>Code du site : GPL-3.0. Contenus p\u00e9dagogiques : CC BY-SA 4.0. Texte int\u00e9gral ci-dessous.</p>');
   d.write('<pre>' + esc(LICENCE_TEXT) + '</pre>');
   d.write('</body></html>');
