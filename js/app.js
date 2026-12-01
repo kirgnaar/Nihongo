@@ -156,7 +156,7 @@ function buildLQ3(l) {
 
 var lq = null;
 
-var TABS = [["home", "Accueil"], ["kana", "Kana"], ["lessons", "Leçons"], ["lectures", "Lecture"], ["grammar", "Grammaire"], ["kanji", "Kanji"], ["quiz", "Quiz"], ["srs", "Révision"]];
+var TABS = [["home", "Accueil"], ["kana", "Kana"], ["lessons", "Leçons"], ["lectures", "Lecture"], ["grammar", "Grammaire"], ["kanji", "Kanji"], ["quiz", "Quiz"], ["srs", "Révision"], ["about", "À propos"]];
 
 // ============================================================
 // ACTIONS
@@ -286,7 +286,7 @@ function homeHTML() {
   var vals = Object.keys(scores).map(function (k) { return scores[k]; });
   var avg = vals.length ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) : 0;
   var h = '<div class="hero"><div class="big serif">日本語 <span style="font-size:1.1rem;color:#d6d3d1">— dōjō</span></div>';
-  h += '<p>Une méthode complète, interactive, en français : kana, 20 leçons progressives, 104 kanji du JLPT N5, grammaire de référence et quiz corrigés instantanément. Ce que les livres ne font pas : vous répondre quand vous vous trompez.</p>';
+  h += '<p>Une méthode complète, interactive, en français : 92 kana, 20 leçons, 238 mots de vocabulaire, 104 kanji du JLPT N5, 23 lectures, 434 cartes de révision. Ce que les livres ne font pas : vous répondre quand vous vous trompez.</p>';
   h += '<div class="hero3"><div class="stat"><b>' + done + '/20</b><span>leçons terminées</span></div>';
   h += '<div class="stat"><b>' + avg + '/100</b><span>score moyen des quiz</span></div>';
   h += '<div class="stat"><b>104</b><span>kanji N5 couverts</span></div></div></div>';
@@ -656,6 +656,7 @@ function render() {
   else if (state.tab === "kanji") el.innerHTML = kanjiHTML();
   else if (state.tab === "quiz") el.innerHTML = quizHTML();
   else if (state.tab === "srs") el.innerHTML = srsHTML();
+  else if (state.tab === "about") el.innerHTML = aboutHTML();
 }
 
 function srsHTML() {
