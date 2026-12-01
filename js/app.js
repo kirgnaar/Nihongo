@@ -394,7 +394,7 @@ function lessonQuizHTML(n) {
 }
 
 function lessonsHTML() {
-  var h = '<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="serif">20 leçons progressives</h2><span class="muted small">' + lessonsDone.length + '/10 terminées</span></div>';
+  var h = '<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="serif">20 leçons progressives</h2><span class="muted small">' + lessonsDone.length + '/20 terminées</span></div>';
   LESSONS.forEach(function (l) {
     var isOpen = state.openLesson === l.n;
     var isDone = lessonsDone.indexOf(l.n) >= 0;
