@@ -11,7 +11,7 @@ Site : https://kirgnaar.github.io/Nihongo/
 - 20 leçons progressives : dialogue, vocabulaire, grammaire, mini-quiz à 4 niveaux (rédigé, reconnaissance, production, compréhension)
 - Grammaire de référence : particules, comparaisons, conjugaison, adjectifs, nombres et compteurs, phrases de survie
 - Quiz : 5 decks avec feedback d'erreur expliqué
-- Révision espacée : Leitner 5 boîtes (intervalles 1, 2, 4, 8, 16 jours), 314 cartes, sessions quotidiennes et introduction automatique de nouvelles cartes
+- Révision espacée : Leitner 5 boîtes (intervalles 1, 2, 4, 8, 16 jours), 434 cartes, sessions quotidiennes et introduction automatique de nouvelles cartes
 - Prononciation : synthèse vocale du navigateur, boutons sur les kana, kanji, vocabulaire, dialogues, phrases de survie et grammaire
 
 ## Structure
