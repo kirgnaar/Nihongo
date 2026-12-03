@@ -557,7 +557,6 @@ function kanjiGridHTML() {
 function kanjiHTML() {
   var h = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem">';
   h += '<h2 class="serif">Les ' + kList().length + ' kanji du JLPT ' + (state.klvl === "n4" ? "N4" : state.klvl === "all" ? "N5-N4" : "N5") + '</h2>';
-  h += '<div><button class="btn' + (state.klvl === "n4" ? "" : " primary") + '" onclick="kanjiSetLevel(\'n5\')">N5</button> <button class="btn' + (state.klvl === "n4" ? " primary" : "") + '" onclick="kanjiSetLevel(\'n4\')">N4</button></div>';
   h += '<div><button class="btn' + (state.klvl === "n5" ? " primary" : "") + '" onclick="kanjiSetLevel(\'n5\')">N5</button> <button class="btn' + (state.klvl === "n4" ? " primary" : "") + '" onclick="kanjiSetLevel(\'n4\')">N4</button> <button class="btn' + (state.klvl === "all" ? " primary" : "") + '" onclick="kanjiSetLevel(\'all\')">Tout</button></div>';
   h += '<input class="ksearch" value="' + esc(state.q) + '" oninput="kanjiQuery(this.value)" placeholder="Rechercher (sens, traduction ou kanji)…"/></div>';
   h += '<div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem">' + kanjiFilterSelects() + '<span class="muted small">' + kanjiFilter().length + ' kanji affiché' + (kanjiFilter().length > 1 ? "s" : "") + '</span> <button class="btn" onclick="kanjiResetFilters()">Réinitialiser</button></div>';
