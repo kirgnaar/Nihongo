@@ -99,7 +99,7 @@ function save(k, v) {
 
 var lessonsDone = load("nihongo-dojo-lessons", []);
 var scores = load("nihongo-dojo-scores", {});
-var state = { tab: "home", script: "h", romaji: true, selKana: -1, selKanji: -1, klvl: "n5", kstrokes: 0, krad: "", selP: 0, openLesson: 1, q: "", quiz: null, openLecture: null, revealed: {}, rquiz: null };
+var state = { tab: "home", script: "h", romaji: true, selKana: -1, selKanji: -1, klvl: "n5", kstrokes: 0, krad: "", ksort: "cours", selP: 0, openLesson: 1, q: "", quiz: null, openLecture: null, revealed: {}, rquiz: null };
 function vocabPool(n) {
   var l = LESSONS[n - 1];
   var pool = l.vocab.slice();
@@ -172,6 +172,7 @@ function kanjiSetLevel(l) { if (state.klvl === l) return; state.klvl = l; state.
 function kanjiSetStrokes(n) { state.kstrokes = n; render(); }
 function kanjiSetRadical(r) { state.krad = r; render(); }
 function kanjiResetFilters() { state.kstrokes = 0; state.krad = ""; state.q = ""; state.selKanji = -1; render(); }
+function kanjiSetSort(s) { state.ksort = s; render(); }
 function selP(i) { state.selP = i; render(); }
 function openLesson(n) { state.openLesson = state.openLesson === n ? null : n; render(); }
 function kanjiQuery(v) {
@@ -534,6 +535,13 @@ function kanjiFilterSelects() {
     m[1].forEach(function (r) { rads[r] = (rads[r] || 0) + 1; });
   });
   strokes.sort(function (a, b) { return a - b; });
+  h += '<select class="ksearch" style="width:auto;min-width:9rem" onchange="kanjiSetSort(this.value)">';
+  h += '<option value="cours"' + (state.ksort === "cours" ? " selected" : "") + '>Ordre : cours</option>';
+  h += '<option value="freq"' + (state.ksort === "freq" ? " selected" : "") + '>Ordre : fréquence d\'usage</option>';
+  h += '<option value="strokes"' + (state.ksort === "strokes" ? " selected" : "") + '>Ordre : traits croissants</option>';
+  h += '<option value="strokesdesc"' + (state.ksort === "strokesdesc" ? " selected" : "") + '>Ordre : traits décroissants</option>';
+  h += '<option value="alpha"' + (state.ksort === "alpha" ? " selected" : "") + '>Ordre : sens (A-Z)</option>';
+  h += '</select> ';
   h += '<select class="ksearch" style="width:auto;min-width:9rem" onchange="kanjiSetStrokes(this.value ? parseInt(this.value, 10) : 0)">';
   h += '<option value="">Traits : tous</option>';
   strokes.forEach(function (n) { h += '<option value="' + n + '"' + (state.kstrokes === n ? " selected" : "") + '>' + n + (n > 1 ? " traits" : " trait") + '</option>'; });
@@ -546,8 +554,18 @@ function kanjiFilterSelects() {
   return h;
 }
 
+function kanjiSort(f) {
+  var META = typeof KANJI_META !== "undefined" ? KANJI_META : {};
+  var g = function (o) { return META[o.k.k] || [0, [], 0]; };
+  if (state.ksort === "freq") return f.slice().sort(function (a, b) { var x = g(a)[2] || 9999; var y = g(b)[2] || 9999; return x - y || a.i - b.i; });
+  if (state.ksort === "strokes") return f.slice().sort(function (a, b) { return g(a)[0] - g(b)[0] || a.i - b.i; });
+  if (state.ksort === "strokesdesc") return f.slice().sort(function (a, b) { return g(b)[0] - g(a)[0] || a.i - b.i; });
+  if (state.ksort === "alpha") return f.slice().sort(function (a, b) { return a.k.s.localeCompare(b.k.s, "fr") || a.i - b.i; });
+  return f;
+}
+
 function kanjiGridHTML() {
-  var f = kanjiFilter();
+  var f = kanjiSort(kanjiFilter());
   if (!f.length) return '<div class="muted" style="padding:1.5rem;text-align:center;border:1px dashed #d6d3d1;border-radius:1rem;margin-top:1.25rem">Aucun kanji trouvé.</div>';
   return f.map(function (o) {
     return '<button class="jcell' + (state.selKanji === o.i ? " sel" : "") + '" onclick="selKanji(' + o.i + ')">' + o.k.k + '<span>' + esc(o.k.s) + '</span></button>';
