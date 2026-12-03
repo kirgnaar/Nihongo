@@ -99,7 +99,7 @@ function save(k, v) {
 
 var lessonsDone = load("nihongo-dojo-lessons", []);
 var scores = load("nihongo-dojo-scores", {});
-var state = { tab: "home", script: "h", romaji: true, selKana: -1, selKanji: -1, klvl: "n5", selP: 0, openLesson: 1, q: "", quiz: null, openLecture: null, revealed: {}, rquiz: null };
+var state = { tab: "home", script: "h", romaji: true, selKana: -1, selKanji: -1, klvl: "n5", kstrokes: 0, krad: "", selP: 0, openLesson: 1, q: "", quiz: null, openLecture: null, revealed: {}, rquiz: null };
 function vocabPool(n) {
   var l = LESSONS[n - 1];
   var pool = l.vocab.slice();
@@ -167,8 +167,11 @@ function setScript(s) { state.script = s; state.selKana = -1; render(); }
 function toggleRomaji() { state.romaji = !state.romaji; render(); }
 function selKana(i) { state.selKana = i; render(); }
 function selKanji(i) { state.selKanji = i; render(); }
-function kList() { return state.klvl === "n4" ? KANJI_N4 : KANJI; }
+function kList() { return state.klvl === "n4" ? KANJI_N4 : state.klvl === "all" ? KANJI.concat(KANJI_N4) : KANJI; }
 function kanjiSetLevel(l) { if (state.klvl === l) return; state.klvl = l; state.selKanji = -1; state.q = ""; render(); }
+function kanjiSetStrokes(n) { state.kstrokes = n; render(); }
+function kanjiSetRadical(r) { state.krad = r; render(); }
+function kanjiResetFilters() { state.kstrokes = 0; state.krad = ""; state.q = ""; state.selKanji = -1; render(); }
 function selP(i) { state.selP = i; render(); }
 function openLesson(n) { state.openLesson = state.openLesson === n ? null : n; render(); }
 function kanjiQuery(v) {
@@ -508,10 +511,39 @@ function grammarHTML() {
 
 function kanjiFilter() {
   var q = state.q.trim().toLowerCase();
+  var qt = state.q.trim();
+  var META = typeof KANJI_META !== "undefined" ? KANJI_META : {};
   return kList().map(function (k, i) { return { k: k, i: i }; }).filter(function (o) {
+    var m = META[o.k.k];
+    if (state.kstrokes && (!m || m[0] !== state.kstrokes)) return false;
+    if (state.krad && (!m || m[1].indexOf(state.krad) < 0)) return false;
     if (!q) return true;
-    return o.k.s.toLowerCase().indexOf(q) >= 0 || o.k.k === state.q.trim() || o.k.ex[0].indexOf(state.q.trim()) >= 0;
+    return o.k.s.toLowerCase().indexOf(q) >= 0 || o.k.k === qt || o.k.ex[0].indexOf(qt) >= 0 || o.k.ex[2].toLowerCase().indexOf(q) >= 0;
   });
+}
+
+function kanjiFilterSelects() {
+  var META = typeof KANJI_META !== "undefined" ? KANJI_META : {};
+  var h = "";
+  var strokes = [];
+  var rads = {};
+  kList().forEach(function (k) {
+    var m = META[k.k];
+    if (!m) return;
+    if (strokes.indexOf(m[0]) < 0) strokes.push(m[0]);
+    m[1].forEach(function (r) { rads[r] = (rads[r] || 0) + 1; });
+  });
+  strokes.sort(function (a, b) { return a - b; });
+  h += '<select class="ksearch" style="width:auto;min-width:9rem" onchange="kanjiSetStrokes(this.value ? parseInt(this.value, 10) : 0)">';
+  h += '<option value="">Traits : tous</option>';
+  strokes.forEach(function (n) { h += '<option value="' + n + '"' + (state.kstrokes === n ? " selected" : "") + '>' + n + (n > 1 ? " traits" : " trait") + '</option>'; });
+  h += '</select> ';
+  var rk = Object.keys(rads).sort(function (a, b) { return rads[b] - rads[a] || (a < b ? -1 : 1); });
+  h += '<select class="ksearch" style="width:auto;min-width:9rem" onchange="kanjiSetRadical(this.value)">';
+  h += '<option value="">Radical : tous</option>';
+  rk.forEach(function (r) { h += '<option value="' + esc(r) + '"' + (state.krad === r ? " selected" : "") + '>' + esc(r) + ' (' + rads[r] + ')</option>'; });
+  h += '</select> ';
+  return h;
 }
 
 function kanjiGridHTML() {
@@ -524,9 +556,11 @@ function kanjiGridHTML() {
 
 function kanjiHTML() {
   var h = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem">';
-  h += '<h2 class="serif">Les ' + kList().length + ' kanji du JLPT ' + (state.klvl === "n4" ? "N4" : "N5") + '</h2>';
+  h += '<h2 class="serif">Les ' + kList().length + ' kanji du JLPT ' + (state.klvl === "n4" ? "N4" : state.klvl === "all" ? "N5-N4" : "N5") + '</h2>';
   h += '<div><button class="btn' + (state.klvl === "n4" ? "" : " primary") + '" onclick="kanjiSetLevel(\'n5\')">N5</button> <button class="btn' + (state.klvl === "n4" ? " primary" : "") + '" onclick="kanjiSetLevel(\'n4\')">N4</button></div>';
-  h += '<input class="ksearch" value="' + esc(state.q) + '" oninput="kanjiQuery(this.value)" placeholder="Rechercher (sens ou kanji)…"/></div>';
+  h += '<div><button class="btn' + (state.klvl === "n5" ? " primary" : "") + '" onclick="kanjiSetLevel(\'n5\')">N5</button> <button class="btn' + (state.klvl === "n4" ? " primary" : "") + '" onclick="kanjiSetLevel(\'n4\')">N4</button> <button class="btn' + (state.klvl === "all" ? " primary" : "") + '" onclick="kanjiSetLevel(\'all\')">Tout</button></div>';
+  h += '<input class="ksearch" value="' + esc(state.q) + '" oninput="kanjiQuery(this.value)" placeholder="Rechercher (sens, traduction ou kanji)…"/></div>';
+  h += '<div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem">' + kanjiFilterSelects() + '<span class="muted small">' + kanjiFilter().length + ' kanji affiché' + (kanjiFilter().length > 1 ? "s" : "") + '</span> <button class="btn" onclick="kanjiResetFilters()">Réinitialiser</button></div>';
   if (state.selKanji >= 0) {
     var k = kList()[state.selKanji];
     h += '<div class="selbox"><div class="serif" style="font-size:4.5rem;line-height:1">' + k.k + ttsBtn(k.k) + '</div><div style="flex:1;min-width:13rem">';
