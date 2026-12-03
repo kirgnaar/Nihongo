@@ -99,7 +99,7 @@ function save(k, v) {
 
 var lessonsDone = load("nihongo-dojo-lessons", []);
 var scores = load("nihongo-dojo-scores", {});
-var state = { tab: "home", script: "h", romaji: true, selKana: -1, selKanji: -1, selP: 0, openLesson: 1, q: "", quiz: null, openLecture: null, revealed: {}, rquiz: null };
+var state = { tab: "home", script: "h", romaji: true, selKana: -1, selKanji: -1, klvl: "n5", selP: 0, openLesson: 1, q: "", quiz: null, openLecture: null, revealed: {}, rquiz: null };
 function vocabPool(n) {
   var l = LESSONS[n - 1];
   var pool = l.vocab.slice();
@@ -167,6 +167,8 @@ function setScript(s) { state.script = s; state.selKana = -1; render(); }
 function toggleRomaji() { state.romaji = !state.romaji; render(); }
 function selKana(i) { state.selKana = i; render(); }
 function selKanji(i) { state.selKanji = i; render(); }
+function kList() { return state.klvl === "n4" ? KANJI_N4 : KANJI; }
+function kanjiSetLevel(l) { if (state.klvl === l) return; state.klvl = l; state.selKanji = -1; state.q = ""; render(); }
 function selP(i) { state.selP = i; render(); }
 function openLesson(n) { state.openLesson = state.openLesson === n ? null : n; render(); }
 function kanjiQuery(v) {
@@ -506,7 +508,7 @@ function grammarHTML() {
 
 function kanjiFilter() {
   var q = state.q.trim().toLowerCase();
-  return KANJI.map(function (k, i) { return { k: k, i: i }; }).filter(function (o) {
+  return kList().map(function (k, i) { return { k: k, i: i }; }).filter(function (o) {
     if (!q) return true;
     return o.k.s.toLowerCase().indexOf(q) >= 0 || o.k.k === state.q.trim() || o.k.ex[0].indexOf(state.q.trim()) >= 0;
   });
@@ -522,10 +524,11 @@ function kanjiGridHTML() {
 
 function kanjiHTML() {
   var h = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem">';
-  h += '<h2 class="serif">Les 104 kanji du JLPT N5</h2>';
+  h += '<h2 class="serif">Les ' + kList().length + ' kanji du JLPT ' + (state.klvl === "n4" ? "N4" : "N5") + '</h2>';
+  h += '<div><button class="btn' + (state.klvl === "n4" ? "" : " primary") + '" onclick="kanjiSetLevel(\'n5\')">N5</button> <button class="btn' + (state.klvl === "n4" ? " primary" : "") + '" onclick="kanjiSetLevel(\'n4\')">N4</button></div>';
   h += '<input class="ksearch" value="' + esc(state.q) + '" oninput="kanjiQuery(this.value)" placeholder="Rechercher (sens ou kanji)…"/></div>';
   if (state.selKanji >= 0) {
-    var k = KANJI[state.selKanji];
+    var k = kList()[state.selKanji];
     h += '<div class="selbox"><div class="serif" style="font-size:4.5rem;line-height:1">' + k.k + ttsBtn(k.k) + '</div><div style="flex:1;min-width:13rem">';
     h += '<div style="font-size:1.2rem;font-weight:600">' + esc(k.s) + '</div>';
     h += '<div style="margin-top:.5rem"><span class="pill">音 on\'yomi : ' + esc(k.on) + '</span> <span class="pill">訓 kun\'yomi : ' + esc(k.kun) + '</span></div>';
